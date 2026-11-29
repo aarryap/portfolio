@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Contact</title>
+        <link href="contactstyles.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Crimson+Text&family=Playfair+Display&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    
+    <body>
+        <header>
+            <div class="website-header">          
+                <h1> Aarrya Pillai</h1>
+            </div>
+            <nav class="menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="resume.html">Resume</a>
+                <a href="reels.html">Reels</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+
+
+            <div class="container">
+                <form id="contact-form">
+                <h2>Get in touch!</h2>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required />
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required />
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit">Submit!</button>
+                <p id="form-status"></p>
+                </form>
+            </div>
+            
+
+                <div class="social-links">
+
+                    <a href="https://www.instagram.com/aarryapillai/"
+                    target="_blank"
+                    aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/@AarryaPillai"
+                    target="_blank"
+                    aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/aarrya-pillai/"
+                    target="_blank"
+                    aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                </div>
+        </main>
+        
+        <footer>
+            <p>
+                &copy; Aarrya Pillai 2026
+            </p>
+        </footer>
+        <script>
+            const form = document.getElementById("contact-form");
+            const status = document.getElementById("form-status");
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                status.innerText = "Sending your message...";
+
+                const data = new FormData(form);
+                
+                // Your Google Script URL
+                const action = "https://script.google.com/macros/s/AKfycbwva3bow9tVznlcTEjwm9CbBGq5uOxlacobub9niZzVifQj1eyioW5NQ5b-BQO9c12zNQ/exec";
+
+                fetch(action, {
+                method: "POST",
+                body: data,
+                mode: "no-cors", 
+                })
+                .then(() => {
+                
+                    status.innerText = "Message sent successfully!";
+                    form.reset();
+                })
+                .catch((error) => {
+                    status.innerText = "Oops! There was a problem.";
+                    console.error("Error:", error);
+                });
+            });
+        </script>
+
+    </body>
+</html>
