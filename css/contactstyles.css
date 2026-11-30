@@ -1,0 +1,264 @@
+* {
+    box-sizing: border-box;
+}
+html {
+    background-color:#c6e6ff;
+}
+
+header {
+    font-family: "Playfair Display", serif;
+}
+body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height:100vh;
+    font-family: "Crimson Text", serif;
+    margin: 0;
+}
+
+.website-header { 
+    display: flex;
+    width:100%;
+    justify-content: center;
+    color: #b4316A;
+
+}
+
+/* HEADINGS */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    font-weight: bold;
+    color: #b4316A;
+
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: bold;
+    color:#b4316A;
+
+}
+
+h3 {
+    display: flex;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #b4316a;
+    justify-content: center;
+
+}
+
+h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #b4316a;
+}
+
+/* BODY TEXT */
+p {
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    color: #b4316A;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding:1%;
+}
+
+.menu a {
+    color:#ffffff;
+    font-size: 19px;
+    font-weight: bold;
+    background-color: #D81B60;
+    text-decoration: none;
+    padding: 0.75rem;
+    border-radius: 50rem;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: #A31449;
+    color: white;
+    text-decoration: underline;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    width:100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex:1;
+
+}
+
+/* contact form container */
+.formcontainer {
+    display: flex;
+    justify-content: center;
+    margin:2%;
+}
+
+/* form styling using id*/
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    padding: 3% 5%;
+    background-color: #EEDBFF;
+    border: 2px solid #b4316A;
+    border-radius: 15px;
+}
+
+/* Form heading */
+#contact-form h3 {
+    font-family: "Playfair Display", serif;
+    color: #b4316A;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Labels */
+#contact-form label {
+    color: #b4316A;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Input fields and message box */
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 5px;
+    margin-bottom:5%;
+    border: 1px solid #b4316A;
+    border-radius: 5px;
+    background-color: white;
+    font-family: "Crimson Text", serif;
+    font-size: 20px;
+}
+
+/* change color and bold outline of fields when selected */
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: 2px solid #771f91;
+}
+
+/* Submit button */
+#contact-form button {
+    padding: 12px;
+    margin-top: 5%;
+    background-color: #b4316a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Button hover change color effect */
+#contact-form button:hover,
+#contact-form button:focus {
+    background-color: #8c174a;
+}
+
+/* Form submit status message */
+#form-status {
+    text-align: center;
+    color: #b4316A;
+}
+
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin:2%;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #771f91;
+    color: white;
+    font-size: 40px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+    background-color: #5263FF;
+    color: white;
+}
+
+footer {
+    display: flex;
+    justify-content: flex-end;
+    background-color: #B4316A;
+    padding: 0.625rem;
+}
+
+footer p {
+    color: white;
+}
+
+
+
+/* desktop version */
+@media screen and (min-width: 768px){
+
+    main {
+        margin: 0 auto;
+    }
+    
+    header {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+    }
+
+    .website-header {
+        width: auto;
+    }
+
+    h1{
+        font-size: 40px;
+    }
+
+    .menu {
+        width: auto;
+        justify-content: flex-end;
+        gap: 1rem;
+    }
+
+    #contact-form {
+        max-width: 600px;
+    }
+
+    .social-links {
+        gap: 50px;
+    }
+}
